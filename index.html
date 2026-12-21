@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>for you</title>
+  <meta name="theme-color" content="#04060b">
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@300,400,500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="gl" aria-label="a small island at night with a tree on it"></canvas>
+
+  <div id="loading">one sec</div>
+
+  <section id="intro" class="layer">
+    <div class="intro-lines"></div>
+    <div class="intro-actions">
+      <button id="enter" class="ink-btn">come in</button>
+      <button id="snd-intro" class="quiet" aria-pressed="true">sound on</button>
+    </div>
+  </section>
+
+  <p id="caption" aria-live="polite"></p>
+
+  <div id="hud">
+    <div id="count"><b>0</b><span></span></div>
+    <button id="snd" class="quiet">sound on</button>
+  </div>
+
+  <form id="find" autocomplete="off">
+    <input id="find-in" list="langs" placeholder="find a language" aria-label="find a language" enterkeyhint="search">
+    <datalist id="langs"></datalist>
+  </form>
+
+  <button id="next" class="ink-btn">okay, one more thing</button>
+  <button id="ready" class="quiet">i'm ready now</button>
+
+  <div id="finger"></div>
+  <div id="tip"></div>
+
+  <div id="reveal" class="layer">
+    <div class="r-inner">
+      <p class="r-phrase"></p>
+      <p class="r-memory"></p>
+      <p class="r-meta"><span class="r-lang"></span> <span class="r-rom"></span></p>
+    </div>
+  </div>
+
+  <section id="letter" class="layer">
+    <div class="sheet">
+      <div class="sheet-body"></div>
+      <button id="plant" class="pen-link">go grow it</button>
+    </div>
+  </section>
+
+  <section id="ask" class="layer">
+    <p class="ask-so">so.</p>
+    <h1 class="ask-q">truce?</h1>
+    <div class="ask-row">
+      <button id="hold" aria-label="hold to say yes">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="46"/><circle class="prog" cx="50" cy="50" r="46"/></svg>
+        <span>hold</span>
+      </button>
+      <div class="ask-side">
+        <p class="ask-hint">hold it down to say yes</p>
+        <button id="notyet" class="quiet">not yet</button>
+      </div>
+    </div>
+    <p class="ask-reply"></p>
+  </section>
+
+  <section id="end" class="layer">
+    <p class="end-1"></p>
+    <p class="end-2"></p>
+    <a id="wa" class="ink-btn" target="_blank" rel="noopener"></a>
+    <p class="end-foot"></p>
+    <button id="again" class="quiet">start over</button>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/languages.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
